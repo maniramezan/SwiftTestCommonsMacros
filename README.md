@@ -7,6 +7,8 @@ This companion to [SwiftTestCommons](https://github.com/maniramezan/SwiftTestCom
 ships separately so macro authors can target macOS 13 or iOS 17 and other test
 suites can use SwiftTestCommons without building SwiftSyntax.
 
+[API reference and tutorials](https://maniramezan.github.io/SwiftTestCommonsMacros/)
+
 ## Installation and migration
 
 Use Swift 6.2 or later and SwiftSyntax 600.0.0 up to, excluding, 700.0.0.
