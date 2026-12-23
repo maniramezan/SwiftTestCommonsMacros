@@ -8,13 +8,24 @@ on:
 jobs:
   compatibility:
     runs-on: ubuntu-latest
-    container: swift:6.2.4-noble
+    strategy:
+      matrix:
+        include:
+          - image: swift:6.2.4-noble
+            syntax: minimum
+          - image: swift:6.4-noble
+            syntax: locked
+    container: ${{ matrix.image }}
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Pin oldest supported SwiftSyntax
+        if: matrix.syntax == 'minimum'
         run: |
           swift package resolve
-          swift package resolve swift-syntax --version 600.0.1
+          swift package resolve swift-syntax --version 600.0.0
+      - name: Resolve locked SwiftSyntax
+        if: matrix.syntax == 'locked'
+        run: swift package resolve --force-resolved-versions
       - run: swift format lint --strict --recursive Package.swift Sources Tests
       - run: swift build
       - run: swift test
